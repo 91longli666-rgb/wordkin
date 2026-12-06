@@ -1,0 +1,5 @@
+data-source/*.json
+node_modules/
+*.log
+.openai/
+outputs/
