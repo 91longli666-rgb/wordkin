@@ -3,3 +3,4 @@ node_modules/
 *.log
 .openai/
 outputs/
+dist/data/*.json

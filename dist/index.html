@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fafbf9"><meta name="description" content="查一个词，看懂它的整个词族。中文释义、词性、音标、点击发音与实用搭配。"><title>词枝 Wordkin — 词族词典</title><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="#depend" aria-label="Wordkin 首页"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 32V5M16 17 6 8M16 24l10-9"/><circle cx="16" cy="5" r="3"/><circle cx="6" cy="8" r="3"/><circle cx="26" cy="15" r="3"/></svg><span>wordkin<span class="brand-cn">词枝</span></span></a>
+ <p class="side-tag">A word, in good company.</p>
+ <nav aria-label="主导航"><button class="nav-item active" data-view="dictionary"><span class="nav-icon">⌕</span>词族词典</button><button class="nav-item" data-view="saved"><svg viewBox="0 0 20 20"><path d="M5 3h10v14l-5-3-5 3z"/></svg>我的收藏<span id="saved-count">0</span></button></nav>
+ <div class="side-section"><p class="eyebrow">最近查过</p><div id="history"><p class="side-muted">查过的词会留在这里</p></div></div>
+ <div class="side-section pick-section"><p class="eyebrow">从这些词开始</p><div class="seed-words"><button data-search="heavy">heavy</button><button data-search="hot">hot</button><button data-search="rely">rely</button><button data-search="effect">effect</button><button data-search="economy">economy</button><button data-search="sense">sense</button></div></div>
+ <button class="side-about" id="about-button">使用说明与数据来源 <span>↗</span></button>
+</aside>
+<div class="workspace">
+ <header class="topbar"><button id="menu-button" class="icon-button mobile-only" aria-label="打开导航">☰</button><span class="breadcrumb">ENGLISH <span>/</span> WORD FAMILIES</span><div class="top-controls"><button class="text-button" id="accent-button" aria-label="切换英美发音">美式发音</button><span class="control-divider"></span><button class="text-button" id="speed-button" aria-label="切换播放速度">1×</button></div></header>
+ <main id="main">
+ <section class="search-area" aria-label="单词检索"><div class="search-heading"><h1>查一个词，看整个词族。</h1><span>词族词典</span></div><form id="search-form" autocomplete="off"><div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search-input" type="search" placeholder="输入一个单词，如 depend、heavily…" aria-label="搜索英文单词" aria-controls="suggestions" aria-autocomplete="list" maxlength="50"><kbd>/</kbd><button type="submit" class="search-submit" id="search-submit">查词</button></div><div id="suggestions" role="listbox" hidden></div></form><p class="search-caption">原形或派生词都可以。<span>发现词形之间的联系，也看清含义之间的区别。</span></p></section>
+ <div id="content" aria-live="polite"><div class="loading-state"><span class="loader"></span>正在打开词典…</div></div>
+ <footer><span>WORDKIN <i>词有所系。</i></span><button id="footer-source">数据与说明</button></footer>
+ </main>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="about-dialog"><div class="dialog-heading"><span class="eyebrow">ABOUT WORDKIN</span><button class="icon-button" id="close-about" aria-label="关闭说明">✕</button></div><h2>把零散的单词，连起来。</h2><p>输入原形或派生词，查看词族。点扬声器听单词，点词条展开释义、搭配和例句；也可以整族连播。</p><h3>收录与边界</h3><p id="data-stats">正在读取词典统计…</p><p>普通词族根据 WordNet 的派生关系及副词关联组织，展示与输入词相连的两层关系；这不是穷尽式的词源辞典。缺少关系记录时只展示已收录的词，不猜造词形。词形变化与派生词分开列出。</p><p>重点词族额外整理了中文释义、搭配、原创示例和用法辨析；普通词条展示开放词典原始释义，部分偏旧或专业的义项需结合语境核查。收藏与历史保存在当前浏览器。</p><h3>发音</h3><p>默认使用设备的英文语音，可切换美式／英式和慢速。若设备缺少英文语音，会尝试 Free Dictionary API 的发音录音；录音缺失或网络不可用时会提示。音标来自词典，未按英美选项分别转换。</p><h3>开放数据与许可</h3><p><a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a> 提供英汉释义与音标，按 <a href="./ECDICT-LICENSE.txt" target="_blank">MIT 许可</a>使用。派生关系及补充英文释义来自 <a href="https://wordnet.princeton.edu/" target="_blank" rel="noopener">Princeton WordNet 3.1</a>（<a href="./WORDNET-LICENSE.txt" target="_blank">许可全文</a>）。音频回退服务：<a href="https://dictionaryapi.dev/" target="_blank" rel="noopener">Free Dictionary API</a>；具体录音许可与来源以服务返回记录为准。</p></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>

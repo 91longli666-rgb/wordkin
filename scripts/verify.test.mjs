@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {resolveQuery,neighbors,suggest,spellSuggestions} from '../dist/engine.js';
+const data=JSON.parse(await fs.readFile('dist/data/index.json','utf8'));
+test('derived forms return their curated family',()=>{for(const [word,root]of [['heavily','heavy'],['hotly','hot'],['independently','depend'],['reliability','rely'],['economically','economy'],['analysis','analyse']])assert.equal(resolveQuery(word,data).root,root);});
+test('inflections normalize even when dictionary contains the form',()=>{assert.equal(resolveQuery('DEPENDED ',data).root,'depend');assert.equal(resolveQuery('heaviest',data).root,'heavy');});
+test('ordinary entries have real derivational links',()=>{const result=resolveQuery('plausible',data);assert.equal(result.curated,false);assert.equal(result.exists,true);const related=neighbors(result.base,data.graph).map(([w])=>w);for(const w of ['plausibility','plausibly','implausible','implausibility'])assert.ok(related.includes(w));assert.ok(!related.includes('credible'));});
+test('unrecorded words are not fabricated',()=>{assert.equal(resolveQuery('glorpblortxyz',data).exists,false);assert.deepEqual(neighbors('glorpblortxyz',data.graph),[['glorpblortxyz',0]]);assert.ok(spellSuggestions('dependnt',data.index).includes('dependent'));});
+test('every indexed entry and family link has a record',async()=>{const shards=await Promise.all('abcdefghijklmnopqrstuvwxyz'.split('').map(async c=>JSON.parse(await fs.readFile('dist/data/'+c+'.json','utf8'))));const words=Object.assign({},...shards);for(const w of data.index)assert.ok(words[w],w);for(const[w,related]of Object.entries(data.graph)){assert.ok(words[w],w);for(const r of related)assert.ok(words[r],r);}for(const family of Object.values(data.curated))for(const row of family.items){assert.ok(words[row.w],row.w);assert.ok(row.t,row.w);}assert.equal(Object.keys(words).length,data.stats.entries);});
+test('suggestions accept whitespace and uppercase',()=>{assert.equal(suggest(' HEAV ',data)[0],'heavy');});

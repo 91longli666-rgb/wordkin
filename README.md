@@ -36,12 +36,15 @@
 ```sh
 git clone https://github.com/91longli666-rgb/wordkin.git
 cd wordkin
+npm run prepare-data
+npm run build
 npm start
 ```
 
-打开 http://127.0.0.1:4173。
+打开 [http://127.0.0.1:4173](http://127.0.0.1:4173)。
 
 ```sh
+npm run prepare-data # 下载固定版本的开放词典并提取数据
 npm run build       # 根据词典分片与精选词族重建数据
 npm test            # 检查词族反查、词形归一、建议与数据完整性
 npm run standalone  # 生成单个 HTML 文件
@@ -51,12 +54,13 @@ npm run standalone  # 生成单个 HTML 文件
 | --- | --- |
 | `dist/` | 网站全部页面、样式、逻辑与词典分片 |
 | `data-source/curated.mjs` | 精选词族、搭配、原创例句与用法笔记 |
+| `scripts/import-data.mjs` | 下载固定版本数据并提取词条与词族关系 |
 | `scripts/build.mjs` | 数据整理，支持从已提交的分片重建 |
 | `scripts/serve.mjs` | 本地预览服务器 |
 | `scripts/verify.test.mjs` | 检索与数据完整性测试 |
 | `.github/workflows/pages.yml` | 验证及 GitHub Pages 自动部署 |
 
-完整的临时上游数据不提交；运行网站需要的分片、转换脚本和应用源码均包含在仓库中，克隆后可直接运行。
+应用源码、词库生成脚本和精选内容均已公开。完整词库由构建流程从固定版本的上游数据生成；首次运行先执行 prepare-data 和 build。缓存的 JSON 数据不是手工维护的源码。
 
 ## 部署
 
